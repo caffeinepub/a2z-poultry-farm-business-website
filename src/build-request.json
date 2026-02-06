@@ -1,0 +1,210 @@
+{
+  "kind": "build_request",
+  "title": "Replace current poultry site with a demo cosmetics e-commerce website (catalog, cart, checkout + payments) using the uploaded shop images",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-17",
+      "text": "Replace the current poultry-farm business website UI with a new demo cosmetics e-commerce website for the shop shown in the uploaded images (Paramount Fashion & Gift Corner), keeping all user-facing text in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "A website has to be prepared for this shop in which all types of products are included. All customers should have the option to buy all the products and make payments. Prepare a beautiful website for all cosmetic",
+          "Create a demo website",
+          "Which includes all types of products Cosmetic ecommerce",
+          "New wbsite",
+          "Confirm"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting the app root renders the cosmetics e-commerce demo site (not the poultry-farm site)",
+        "All visible UI copy is in English",
+        "The site uses the uploaded images (Screenshot_20260206-171704.png, Screenshot_20260206-171722.png, Screenshot_20260206-171658.png, Screenshot_20260206-171714.png) as on-site visuals (e.g., hero/gallery/about)"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Implement an e-commerce information architecture and navigation for the cosmetics demo site with, at minimum: Home, Shop (catalog), Categories, Cart, and Checkout; include a Contact/About section or page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Which includes all types of products Cosmetic ecommerce"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A persistent header/nav provides links to Home, Shop/Categories, Cart, and a route to Checkout when cart has items",
+        "Routes are functional and do not show blank screens on refresh",
+        "Mobile navigation is usable (hamburger/sheet) and does not overlap content"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Create a demo product catalog representing “all types of cosmetic products” with multiple categories and at least ~30 sample products, each with name, category, price, short description, and at least one image (use uploaded images as placeholders where needed).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Which includes all types of products Cosmetic ecommerce"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Shop/Catalog page displays products in a responsive grid/list with category labels and prices",
+        "Catalog supports category filtering and basic text search by product name",
+        "Clicking a product opens a Product Details view (route) showing full product information and an Add to Cart action"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Implement a shopping cart with add/remove actions, quantity updates, subtotal calculation, and persistence across page refreshes (e.g., local storage).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All customers should have the option to buy all the products and make payments."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can add items to cart from catalog/product detail",
+        "User can change quantities and remove items from cart",
+        "Cart subtotal updates correctly and cart contents persist after refresh"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Implement a checkout flow that collects customer details (name, phone, address) and creates an order; show a clear order confirmation screen after successful submission.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All customers should have the option to buy all the products and make payments."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout form validates required fields and shows errors in English",
+        "Submitting checkout creates an order via the backend and returns an order identifier/receipt details",
+        "After successful order creation, the UI shows an order confirmation view summarizing items, totals, and customer details"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Add payment capability to the checkout flow in a demo-friendly way: implement an \"Online Payment\" option that can be wired to Stripe Checkout (test mode) via configuration, and also include a clearly labeled \"Demo Payment\" fallback when Stripe is not configured.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All customers should have the option to buy all the products and make payments."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout presents at least two payment choices: Online Payment (Stripe, if configured) and Demo Payment",
+        "If Stripe is not configured, the UI does not break and clearly indicates payments are simulated in demo mode",
+        "If Stripe is configured, user can be redirected to Stripe Checkout and returned to an order confirmation/receipt state (success/cancel handled with English messaging)"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Extend the Motoko backend (single main actor) to support the cosmetics shop domain: store and serve products and store orders in stable canister state, with query/update methods needed by the frontend (list products, get product, create order, get order).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Which includes all types of products Cosmetic ecommerce",
+          "All customers should have the option to buy all the products and make payments."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides methods to list products and fetch a product by id",
+        "Backend provides a method to create an order containing line items, totals, customer details, and payment mode/status",
+        "Orders persist across canister upgrades (stable state)"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Handle upgrade compatibility: if existing stable state from the previous poultry-farm app is present, add conditional migration logic so the canister upgrades safely without trapping, and initializes the new cosmetics e-commerce state.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "New wbsite"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Upgrading from the existing deployed canister version does not trap due to stable memory schema changes",
+        "After upgrade, the cosmetics product catalog and order methods work normally"
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Apply a cohesive, distinctive visual theme appropriate for a cosmetics/gift shop (colors, typography, spacing, buttons, cards) and keep it consistent across all pages; ensure a polished mobile-first layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Prepare a beautiful website for all cosmetic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Theme is consistent across Home, Shop, Product, Cart, and Checkout views",
+        "Typography scale and spacing feel deliberate; cards/buttons share consistent styles",
+        "Mobile layout has no horizontal scrolling and key actions remain easily tappable"
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Add a centralized site configuration module for the cosmetics shop (shop name, short tagline, address/location text, phone number, opening hours, and optional maps link) so these details can be updated in one place and render consistently across the site.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "A website has to be prepared for this shop"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single config file/module controls business name, address, phone, and hours",
+        "Header/footer/contact sections render values only from the config module",
+        "All displayed business details are in English (even if original screenshots contain other languages)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing website text",
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services",
+    "Do not edit files under frontend/src/components/ui, frontend/src/hooks/useInternetIdentity.ts(x), frontend/src/hooks/useActor.ts, or frontend/src/main.tsx; compose or add new components/pages instead",
+    "Use the uploaded images as provided when referencing “uploaded images”: Screenshot_20260206-171704.png, Screenshot_20260206-171722.png, Screenshot_20260206-171658.png, Screenshot_20260206-171714.png"
+  ],
+  "nonGoals": [
+    "Building a full merchant/admin dashboard for managing products (CRUD UI)",
+    "Integrating third-party auth providers other than Internet Identity",
+    "Real-time order tracking or chat support",
+    "External database integration (e.g., MongoDB/Postgres)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cosmetics shop logo mark, clean vector style, warm neutral palette (cosmetics-logo.dim_512x512.png)",
+      "Wide hero banner image with abstract cosmetics shapes and soft gradients, no text (cosmetics-hero.dim_1600x800.png)"
+    ],
+    "edits": []
+  }
+}

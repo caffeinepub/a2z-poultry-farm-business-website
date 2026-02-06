@@ -1,0 +1,360 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cosmetics demo e-commerce storefront (catalog, cart, checkout, demo/Stripe payments)",
+  "requirements": [
+    {
+      "id": "REQ-17",
+      "summary": "Replace poultry-farm UI with a cosmetics/gift shop demo storefront and integrate the provided shop visuals and required generated brand assets (English-only copy).",
+      "acceptanceCriteria": [
+        "Visiting the app root renders the cosmetics e-commerce demo site (not the poultry-farm site)",
+        "All visible UI copy is in English",
+        "The site uses the uploaded images (Screenshot_20260206-171704.png, Screenshot_20260206-171722.png, Screenshot_20260206-171658.png, Screenshot_20260206-171714.png) as on-site visuals (e.g., hero/gallery/about)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the current FarmBusinessSitePage render with the new cosmetics e-commerce app shell (router + shared layout), ensuring the app root displays the new storefront in English."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create a cosmetics/gift shop Home page for Paramount Fashion & Gift Corner that uses the required generated hero/banner and highlights featured categories/products (English-only)."
+        },
+        {
+          "path": "frontend/public/assets/generated/cosmetics-hero.dim_1600x800.png",
+          "operation": "create",
+          "description": "Add the required generated hero banner asset at this exact path and wire it into the Home page. (Asset is generated externally; ensure it is present in this workspace path.)"
+        },
+        {
+          "path": "frontend/public/assets/generated/cosmetics-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the required generated logo mark asset at this exact path and wire it into the header/footer brand area. (Asset is generated externally; ensure it is present in this workspace path.)"
+        },
+        {
+          "path": "frontend/public/assets/uploaded/Screenshot_20260206-171704.png",
+          "operation": "create",
+          "description": "Copy the uploaded image into the public assets folder so it can be used as an on-site visual on the Home/About sections."
+        },
+        {
+          "path": "frontend/public/assets/uploaded/Screenshot_20260206-171722.png",
+          "operation": "create",
+          "description": "Copy the uploaded image into the public assets folder so it can be used as an on-site visual (e.g., testimonials/reviews section)."
+        },
+        {
+          "path": "frontend/public/assets/uploaded/Screenshot_20260206-171658.png",
+          "operation": "create",
+          "description": "Copy the uploaded image into the public assets folder so it can be used as an on-site visual (e.g., shop identity/about)."
+        },
+        {
+          "path": "frontend/public/assets/uploaded/Screenshot_20260206-171714.png",
+          "operation": "create",
+          "description": "Copy the uploaded image into the public assets folder so it can be used as an on-site visual (e.g., gallery strip on Home/About)."
+        },
+        {
+          "path": "frontend/src/components/site/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Adapt the existing contact section UI copy from poultry/farm language to cosmetics/gift shop language, ensuring all user-facing text is English and visuals are consistent with the new theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Implement storefront information architecture with functional routes and a persistent, mobile-friendly navigation (Home, Shop, Categories, Cart, Checkout, About/Contact).",
+      "acceptanceCriteria": [
+        "A persistent header/nav provides links to Home, Shop/Categories, Cart, and a route to Checkout when cart has items",
+        "Routes are functional and do not show blank screens on refresh",
+        "Mobile navigation is usable (hamburger/sheet) and does not overlap content"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add the TanStack Router route tree for Home, Shop (catalog), Categories, Product Details, Cart, Checkout, Order Confirmation, and payment status routes to ensure refresh-safe navigation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the router provider into the app and render a shared layout with a persistent header/footer around routed pages."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared StoreLayout component hosting the persistent header/nav and footer and an outlet for routed views."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreHeader.tsx",
+          "operation": "create",
+          "description": "Implement a responsive, persistent header with desktop links and a mobile hamburger menu using shadcn-ui components (e.g., Sheet, Button) for navigation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreFooter.tsx",
+          "operation": "create",
+          "description": "Implement a storefront footer with About/Contact summary and quick links, driven by the centralized config module."
+        },
+        {
+          "path": "frontend/src/pages/CategoriesPage.tsx",
+          "operation": "create",
+          "description": "Create a Categories page that lists categories and links into the Shop page filtered by category (English-only)."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create a Cart page route that shows cart items, quantity controls, and a checkout call-to-action."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create a Checkout page route that is reachable from the cart and optionally directly when cart has items."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create an About/Contact page/section route that reuses the contact section and shop images, keeping copy in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Create a demo cosmetics catalog (~30 products) with categories, search/filtering, product grid, and product details routed view.",
+      "acceptanceCriteria": [
+        "Shop/Catalog page displays products in a responsive grid/list with category labels and prices",
+        "Catalog supports category filtering and basic text search by product name",
+        "Clicking a product opens a Product Details view (route) showing full product information and an Add to Cart action"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/demoProducts.ts",
+          "operation": "create",
+          "description": "Add a demo product dataset (>=30 items) spanning multiple cosmetic categories, including name, category, price, short description, and imageUrl (use uploaded images as placeholders where needed)."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to load products from the backend actor (getProducts/searchProducts) with graceful fallback to the local demo dataset when needed."
+        },
+        {
+          "path": "frontend/src/hooks/useProduct.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to load a single product by id (getProduct) with fallback to the local demo dataset when needed."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "create",
+          "description": "Implement the Shop/Catalog page with a responsive product grid, category filter UI, and text search (English-only). Use shadcn-ui components (e.g., Input, Card, Button, Select) for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "create",
+          "description": "Implement the Product Details routed view showing full product info, price, category, image, and an Add to Cart action. Use shadcn-ui components (e.g., Button, Card) for layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register routes for Shop (catalog), Product Details (by id), and Categories navigation (including optional query/search params for category and search)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Implement a shopping cart with add/remove/quantity updates, subtotal calculation, and local persistence across refreshes.",
+      "acceptanceCriteria": [
+        "User can add items to cart from catalog/product detail",
+        "User can change quantities and remove items from cart",
+        "Cart subtotal updates correctly and cart contents persist after refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create a cart state hook (or context) with add/remove/updateQuantity actions, subtotal calculation, and localStorage persistence (load on init + save on changes)."
+        },
+        {
+          "path": "frontend/src/components/cart/AddToCartButton.tsx",
+          "operation": "create",
+          "description": "Create an AddToCartButton component used by product cards/details to add items to the cart. Use shadcn-ui Button for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "modify",
+          "description": "Wire product cards to add items to the cart (Add to Cart) and reflect cart state where appropriate (e.g., disable, quantity badge)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Product Details view to add selected product to the cart and optionally adjust quantity."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Implement cart line items UI with quantity stepper/input, remove action, and correctly computed subtotal; persist changes automatically."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreHeader.tsx",
+          "operation": "modify",
+          "description": "Show cart icon/link with item count badge and ensure the Checkout link/CTA is only shown/enabled when the cart has items (mobile + desktop). Use shadcn-ui components for badge/menu. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Implement checkout flow collecting customer details and submitting an order, then showing an order confirmation screen.",
+      "acceptanceCriteria": [
+        "Checkout form validates required fields and shows errors in English",
+        "Submitting checkout creates an order via the backend and returns an order identifier/receipt details",
+        "After successful order creation, the UI shows an order confirmation view summarizing items, totals, and customer details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSubmitOrder.ts",
+          "operation": "create",
+          "description": "Create a mutation hook that submits an order to the backend actor (submitOrder) and returns the order identifier, with error handling suitable for UI display."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add a checkout form for name/phone/address with English validation errors; on submit, call the submit order hook and then navigate to an Order Confirmation route with the resulting order id."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create an Order Confirmation page that loads the order (getOrder) and summarizes items, totals, payment mode/status, and customer details (English-only)."
+        },
+        {
+          "path": "frontend/src/hooks/useOrder.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch an order by id from the backend actor (getOrder) for the confirmation page."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register the Order Confirmation route and ensure navigation from Checkout uses it after successful order submission."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Add demo-friendly payments: offer Online Payment (Stripe if configured) and Demo Payment fallback; handle Stripe success/cancel routes and messaging.",
+      "acceptanceCriteria": [
+        "Checkout presents at least two payment choices: Online Payment (Stripe, if configured) and Demo Payment",
+        "If Stripe is not configured, the UI does not break and clearly indicates payments are simulated in demo mode",
+        "If Stripe is configured, user can be redirected to Stripe Checkout and returned to an order confirmation/receipt state (success/cancel handled with English messaging)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useStripeConfigurationStatus.ts",
+          "operation": "create",
+          "description": "Create a query hook that checks whether Stripe is configured (isStripeConfigured) to toggle Online Payment availability in the UI. This supports the selected stripe component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "operation": "create",
+          "description": "Implement the Stripe checkout session creation hook using the backend actor createCheckoutSession, parsing the returned JSON and validating the presence of a non-empty url before redirecting. This uses the selected stripe component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Add payment method selection UI (Online Payment vs Demo Payment). If Stripe is not configured, keep Online Payment disabled/annotated and default to Demo Payment without breaking. If Stripe is configured and Online Payment chosen, create a Stripe session then redirect using window.location.href. Use shadcn-ui RadioGroup/Select/Button components as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentSuccessPage.tsx",
+          "operation": "create",
+          "description": "Create a payment success route that reads Stripe session info from the URL, calls getStripeSessionStatus as needed, finalizes or displays the order receipt state, and shows clear English success messaging. This uses the selected stripe component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailurePage.tsx",
+          "operation": "create",
+          "description": "Create a payment failure/cancel route that shows clear English messaging and a path back to checkout/cart without breaking. This supports the selected stripe component flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register routes for /payment-success and /payment-failure and ensure they are reachable after Stripe redirects."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the confirmation view can represent both Demo Payment and Stripe Online Payment states, showing English messaging for payment status and the receipt/order id."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Apply a cohesive cosmetics/gift shop visual theme and ensure polished mobile-first layout across all storefront pages.",
+      "acceptanceCriteria": [
+        "Theme is consistent across Home, Shop, Product, Cart, and Checkout views",
+        "Typography scale and spacing feel deliberate; cards/buttons share consistent styles",
+        "Mobile layout has no horizontal scrolling and key actions remain easily tappable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust global theme tokens and utility classes to a cohesive cosmetics/gift shop palette and typography/spacing (mobile-first), keeping styles consistent across the new storefront pages."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme (colors/radius/shadows/typography if needed) to support the cosmetics visual system consistently across pages."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure header spacing, tap targets, and mobile Sheet navigation are polished and do not overlap content. Use shadcn-ui primitives for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Refine Home page layout to be mobile-first with consistent sections, buttons, and cards aligned to the new theme; ensure no horizontal scrolling."
+        },
+        {
+          "path": "frontend/src/pages/ShopPage.tsx",
+          "operation": "modify",
+          "description": "Refine catalog grid/list responsiveness, filters layout, and product cards to match the global theme and mobile ergonomics."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Ensure checkout form controls, validation messaging, and payment selection are visually consistent and mobile-friendly using shadcn-ui form inputs. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "summary": "Centralize shop configuration (name/tagline/address/phone/hours/maps link) and render business details consistently from this module across header/footer/contact/about.",
+      "acceptanceCriteria": [
+        "A single config file/module controls business name, address, phone, and hours",
+        "Header/footer/contact sections render values only from the config module",
+        "All displayed business details are in English (even if original screenshots contain other languages)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/config/siteConfig.ts",
+          "operation": "modify",
+          "description": "Replace poultry-farm business configuration with Paramount Fashion & Gift Corner cosmetics/gift shop configuration (English-only) including name, tagline, address, phone, opening hours, and optional maps link."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreHeader.tsx",
+          "operation": "modify",
+          "description": "Use the centralized siteConfig values to render shop name/tagline and link actions (e.g., call), and use the generated logo at frontend/public/assets/generated/cosmetics-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/components/layout/StoreFooter.tsx",
+          "operation": "modify",
+          "description": "Use only siteConfig values for address/phone/hours and keep all business details English-only."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Render About/Contact business details exclusively from siteConfig and incorporate the uploaded shop images for visual context (English-only copy)."
+        },
+        {
+          "path": "frontend/src/components/site/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Ensure contact info (address/phone/hours/maps link) is sourced only from siteConfig and that all labels/messages are English-only."
+        }
+      ]
+    }
+  ]
+}

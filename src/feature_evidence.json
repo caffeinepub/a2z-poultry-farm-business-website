@@ -1,0 +1,212 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-current-poultry-farm-business-website-ui-with-a-new-demo-cosmetics-e-commerce-website-for-the-shop-shown-in-the-uploaded-images-paramount-fashion-gift-corner-keeping-all-user-facing-text-in-english",
+      "featureTitle": "Replace the current poultry-farm business website UI with a new demo cosmetics e-commerce website for the shop shown in the uploaded images (Paramount Fashion & Gift Corner), keeping all user-facing text in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/site/ContactSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-e-commerce-information-architecture-and-navigation-for-the-cosmetics-demo-site-with-at-minimum-home-shop-catalog-categories-cart-and-checkout-include-a-contact-about-section-or-page",
+      "featureTitle": "Implement an e-commerce information architecture and navigation for the cosmetics demo site with, at minimum: Home, Shop (catalog), Categories, Cart, and Checkout; include a Contact/About section or page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/StoreFooter.tsx",
+        "frontend/src/components/layout/StoreHeader.tsx",
+        "frontend/src/components/layout/StoreLayout.tsx",
+        "frontend/src/pages/AboutPage.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/CategoriesPage.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/router.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-demo-product-catalog-representing-all-types-of-cosmetic-products-with-multiple-categories-and-at-least-30-sample-products-each-with-name-category-price-short-description-and-at-least-one-image-use-uploaded-images-as-placeholders-where-needed",
+      "featureTitle": "Create a demo product catalog representing “all types of cosmetic products” with multiple categories and at least ~30 sample products, each with name, category, price, short description, and at least one image (use uploaded images as placeholders where needed).",
+      "files": [
+        "frontend/src/data/demoProducts.ts",
+        "frontend/src/hooks/useProduct.ts",
+        "frontend/src/hooks/useProducts.ts",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/ShopPage.tsx",
+        "frontend/src/router.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shopping-cart-with-add-remove-actions-quantity-updates-subtotal-calculation-and-persistence-across-page-refreshes-e-g-local-storage",
+      "featureTitle": "Implement a shopping cart with add/remove actions, quantity updates, subtotal calculation, and persistence across page refreshes (e.g., local storage).",
+      "files": [
+        "frontend/src/components/cart/AddToCartButton.tsx",
+        "frontend/src/components/layout/StoreHeader.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/ProductDetailsPage.tsx",
+        "frontend/src/pages/ShopPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-checkout-flow-that-collects-customer-details-name-phone-address-and-creates-an-order-show-a-clear-order-confirmation-screen-after-successful-submission",
+      "featureTitle": "Implement a checkout flow that collects customer details (name, phone, address) and creates an order; show a clear order confirmation screen after successful submission.",
+      "files": [
+        "frontend/src/hooks/useOrder.ts",
+        "frontend/src/hooks/useSubmitOrder.ts",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/router.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-payment-capability-to-the-checkout-flow-in-a-demo-friendly-way-implement-an-online-payment-option-that-can-be-wired-to-stripe-checkout-test-mode-via-configuration-and-also-include-a-clearly-labeled-demo-payment-fallback-when-stripe-is-not-configured",
+      "featureTitle": "Add payment capability to the checkout flow in a demo-friendly way: implement an \"Online Payment\" option that can be wired to Stripe Checkout (test mode) via configuration, and also include a clearly labeled \"Demo Payment\" fallback when Stripe is not configured.",
+      "files": [
+        "frontend/src/hooks/useCreateCheckoutSession.ts",
+        "frontend/src/hooks/useStripeConfigurationStatus.ts",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/PaymentFailurePage.tsx",
+        "frontend/src/pages/PaymentSuccessPage.tsx",
+        "frontend/src/router.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-distinctive-visual-theme-appropriate-for-a-cosmetics-gift-shop-colors-typography-spacing-buttons-cards-and-keep-it-consistent-across-all-pages-ensure-a-polished-mobile-first-layout",
+      "featureTitle": "Apply a cohesive, distinctive visual theme appropriate for a cosmetics/gift shop (colors, typography, spacing, buttons, cards) and keep it consistent across all pages; ensure a polished mobile-first layout.",
+      "files": [
+        "frontend/src/components/layout/StoreHeader.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ShopPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-centralized-site-configuration-module-for-the-cosmetics-shop-shop-name-short-tagline-address-location-text-phone-number-opening-hours-and-optional-maps-link-so-these-details-can-be-updated-in-one-place-and-render-consistently-across-the-site",
+      "featureTitle": "Add a centralized site configuration module for the cosmetics shop (shop name, short tagline, address/location text, phone number, opening hours, and optional maps link) so these details can be updated in one place and render consistently across the site.",
+      "files": [
+        "frontend/src/components/layout/StoreFooter.tsx",
+        "frontend/src/components/layout/StoreHeader.tsx",
+        "frontend/src/components/site/ContactSection.tsx",
+        "frontend/src/config/siteConfig.ts",
+        "frontend/src/pages/AboutPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "stripe@3.0.0",
+        "http-outcalls@3.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

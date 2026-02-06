@@ -1,0 +1,266 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T12:06:18.218Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 10,
+    "implemented": 8,
+    "items": [
+      {
+        "id": "REQ-17",
+        "summary": "Replace the current poultry-farm business website UI with a new demo cosmetics e-commerce website for the shop shown in the uploaded images (Paramount Fashion & Gift Corner), keeping all user-facing text in English.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/public/assets/generated/cosmetics-hero.dim_1600x800.png",
+          "frontend/public/assets/generated/cosmetics-logo.dim_512x512.png",
+          "frontend/public/assets/uploaded/Screenshot_20260206-171704.png",
+          "frontend/public/assets/uploaded/Screenshot_20260206-171722.png",
+          "frontend/public/assets/uploaded/Screenshot_20260206-171658.png",
+          "frontend/public/assets/uploaded/Screenshot_20260206-171714.png",
+          "frontend/src/components/site/ContactSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/public/assets/generated/cosmetics-hero.dim_1600x800.png",
+          "frontend/public/assets/generated/cosmetics-logo.dim_512x512.png",
+          "frontend/src/components/site/ContactSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Implement an e-commerce information architecture and navigation for the cosmetics demo site with, at minimum: Home, Shop (catalog), Categories, Cart, and Checkout; include a Contact/About section or page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/router.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/StoreLayout.tsx",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/components/layout/StoreFooter.tsx",
+          "frontend/src/pages/CategoriesPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/AboutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/router.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/StoreLayout.tsx",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/components/layout/StoreFooter.tsx",
+          "frontend/src/pages/CategoriesPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/AboutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Create a demo product catalog representing “all types of cosmetic products” with multiple categories and at least ~30 sample products, each with name, category, price, short description, and at least one image (use uploaded images as placeholders where needed).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/demoProducts.ts",
+          "frontend/src/hooks/useProducts.ts",
+          "frontend/src/hooks/useProduct.ts",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/router.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/demoProducts.ts",
+          "frontend/src/hooks/useProducts.ts",
+          "frontend/src/hooks/useProduct.ts",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/router.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Implement a shopping cart with add/remove actions, quantity updates, subtotal calculation, and persistence across page refreshes (e.g., local storage).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useCart.ts",
+          "frontend/src/components/cart/AddToCartButton.tsx",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/components/layout/StoreHeader.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useCart.ts",
+          "frontend/src/components/cart/AddToCartButton.tsx",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/components/layout/StoreHeader.tsx"
+        ]
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Implement a checkout flow that collects customer details (name, phone, address) and creates an order; show a clear order confirmation screen after successful submission.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useSubmitOrder.ts",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/hooks/useOrder.ts",
+          "frontend/src/router.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSubmitOrder.ts",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/hooks/useOrder.ts",
+          "frontend/src/router.tsx"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Add payment capability to the checkout flow in a demo-friendly way: implement an \"Online Payment\" option that can be wired to Stripe Checkout (test mode) via configuration, and also include a clearly labeled \"Demo Payment\" fallback when Stripe is not configured.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useStripeConfigurationStatus.ts",
+          "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/PaymentSuccessPage.tsx",
+          "frontend/src/pages/PaymentFailurePage.tsx",
+          "frontend/src/router.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useStripeConfigurationStatus.ts",
+          "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/PaymentSuccessPage.tsx",
+          "frontend/src/pages/PaymentFailurePage.tsx",
+          "frontend/src/router.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Extend the Motoko backend (single main actor) to support the cosmetics shop domain: store and serve products and store orders in stable canister state, with query/update methods needed by the frontend (list products, get product, create order, get order).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Handle upgrade compatibility: if existing stable state from the previous poultry-farm app is present, add conditional migration logic so the canister upgrades safely without trapping, and initializes the new cosmetics e-commerce state.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-25",
+        "summary": "Apply a cohesive, distinctive visual theme appropriate for a cosmetics/gift shop (colors, typography, spacing, buttons, cards) and keep it consistent across all pages; ensure a polished mobile-first layout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/ShopPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-26",
+        "summary": "Add a centralized site configuration module for the cosmetics shop (shop name, short tagline, address/location text, phone number, opening hours, and optional maps link) so these details can be updated in one place and render consistently across the site.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/config/siteConfig.ts",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/components/layout/StoreFooter.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/components/site/ContactSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/config/siteConfig.ts",
+          "frontend/src/components/layout/StoreHeader.tsx",
+          "frontend/src/components/layout/StoreFooter.tsx",
+          "frontend/src/pages/AboutPage.tsx",
+          "frontend/src/components/site/ContactSection.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/http-outcalls/outcall.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
+    "backend/stripe/stripe.mo",
+    "build-request.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/cosmetics-hero.dim_1600x800.png",
+    "frontend/public/assets/generated/cosmetics-logo.dim_512x512.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/cart/AddToCartButton.tsx",
+    "frontend/src/components/layout/StoreFooter.tsx",
+    "frontend/src/components/layout/StoreHeader.tsx",
+    "frontend/src/components/layout/StoreLayout.tsx",
+    "frontend/src/components/site/ContactSection.tsx",
+    "frontend/src/components/site/GallerySection.tsx",
+    "frontend/src/components/site/HeroSection.tsx",
+    "frontend/src/components/site/PricingSection.tsx",
+    "frontend/src/components/site/ServicesSection.tsx",
+    "frontend/src/components/site/SiteFooter.tsx",
+    "frontend/src/components/site/SiteHeader.tsx",
+    "frontend/src/config/siteConfig.ts",
+    "frontend/src/data/demoProducts.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCart.ts",
+    "frontend/src/hooks/useContactInquiry.ts",
+    "frontend/src/hooks/useCreateCheckoutSession.ts",
+    "frontend/src/hooks/useOrder.ts",
+    "frontend/src/hooks/usePincodeReplacement.ts",
+    "frontend/src/hooks/useProduct.ts",
+    "frontend/src/hooks/useProducts.ts",
+    "frontend/src/hooks/useStripeConfigurationStatus.ts",
+    "frontend/src/hooks/useSubmitOrder.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CategoriesPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/FarmBusinessSitePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "frontend/src/pages/PaymentFailurePage.tsx",
+    "frontend/src/pages/PaymentSuccessPage.tsx",
+    "frontend/src/pages/PincodeReplacePage.tsx",
+    "frontend/src/pages/ProductDetailsPage.tsx",
+    "frontend/src/pages/ShopPage.tsx",
+    "frontend/src/router.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

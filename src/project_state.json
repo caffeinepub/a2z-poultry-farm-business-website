@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Project scope has shifted from the poultry farm business website to building a new demo cosmetics e-commerce website for the user’s shop, including a full product catalog and the ability for customers to buy products and make payments.",
+  "architectural_notes": [
+    "Update site configuration business contact details to: phone '+919039168670' and address/location text 'Karaipara, Ratanpur, Chhattisgarh 495442'.",
+    "Use Google Maps link https://maps.app.goo.gl/ZvKyJScnVnhNHNBz6 to display an embedded/full map view in the address/contact section (not just plain text address).",
+    "Decide whether the new cosmetics e-commerce website should replace the existing poultry-farm site deployment or be hosted as a separate site/app."
+  ],
+  "known_issues": [
+    "Deployment domain validation error: domain 'add-pincode-replacement:-update-123456-to-495442' is invalid (must be 5–50 chars; only letters, numbers, hyphens)."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cosmetics shop logo mark, clean vector style, warm neutral palette (cosmetics-logo.dim_512x512.png)\n- Wide hero banner image with abstract cosmetics shapes and soft gradients, no text (cosmetics-hero.dim_1600x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-frontend-screen-that-lets-the-user-perform-a-pincode-replacement-from-123456-to-495442-with-inputs-that-can-be-edited-and-shows-clear-success-or-error-messages-in-english-based-on-the-backend-response",
+      "title": "Create a frontend screen that lets the user perform a pincode replacement from \"123456\" to \"495442\" (with inputs that can be edited) and shows clear success or error messages in English based on the backend response.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-distinctive-visual-theme-across-the-pincode-update-ui-colors-typography-spacing-and-component-styling-and-keep-it-consistent-across-the-page-without-using-a-blue-purple-primary-palette",
+      "title": "Apply a coherent, distinctive visual theme across the pincode update UI (colors, typography, spacing, and component styling) and keep it consistent across the page without using a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-single-purpose-pincode-ui-landing-view-with-a-new-public-facing-business-website-for-the-poultry-farm-shown-in-the-uploaded-screenshot-nizamuddin-poultry-farm-ratanpur-while-keeping-all-user-facing-website-text-in-english",
+      "title": "Replace the current single-purpose pincode UI landing view with a new public-facing business website for the poultry farm shown in the uploaded screenshot (Nizamuddin Poultry Farm, Ratanpur), while keeping all user-facing website text in English.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-complete-business-site-information-architecture-with-navigation-and-sections-pages-for-home-services-pricing-photo-gallery-and-contact",
+      "title": "Implement a complete business-site information architecture with navigation and sections/pages for: Home, Services, Pricing, Photo Gallery, and Contact.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-site-configuration-module-for-business-details-business-name-short-tagline-address-location-text-phone-number-opening-hours-so-the-content-can-be-updated-in-one-place-without-editing-multiple-components",
+      "title": "Add a site configuration module for business details (business name, short tagline, address/location text, phone number, opening hours) so the content can be updated in one place without editing multiple components.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-photo-gallery-section-that-displays-a-grid-of-farm-product-photos-static-assets-with-an-accessible-modal-lightbox-viewer-for-larger-previews",
+      "title": "Create a photo gallery section that displays a grid of farm/product photos (static assets) with an accessible modal/lightbox viewer for larger previews.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-pricing-section-that-presents-at-least-3-pricing-service-cards-or-a-pricing-table-with-clear-labels-and-a-disclaimer-that-prices-may-vary-suitable-for-a-poultry-business-website",
+      "title": "Add a Pricing section that presents at least 3 pricing/service cards or a pricing table (with clear labels and a disclaimer that prices may vary) suitable for a poultry business website.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-with-a-form-name-phone-message-that-submits-to-the-backend-shows-success-failure-states-in-english-and-also-lists-the-farm-s-contact-details-phone-open-hours-location-text",
+      "title": "Add a Contact section with a form (name, phone, message) that submits to the backend, shows success/failure states in English, and also lists the farm’s contact details (phone/open hours/location text).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-distinctive-visual-theme-appropriate-for-a-poultry-farm-business-site-color-system-typography-section-spacing-buttons-cards-consistent-across-all-new-pages-sections",
+      "title": "Apply a cohesive, distinctive visual theme appropriate for a poultry farm business site (color system, typography, section spacing, buttons, cards), consistent across all new pages/sections.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-render-generated-static-brand-assets-logo-and-hero-banner-imagery-and-use-them-in-the-header-hero-and-optionally-in-the-footer",
+      "title": "Add and render generated static brand assets (logo and hero/banner imagery) and use them in the header/hero and optionally in the footer.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-configuration-so-the-business-phone-number-displays-as-919039168670-and-the-address-location-text-displays-as-karaipara-ratanpur-chhattisgarh-495442-everywhere-the-site-renders-business-contact-details-header-call-button-hero-call-cta-contact-section-and-footer",
+      "title": "Update the site configuration so the business phone number displays as \"+919039168670\" and the address/location text displays as \"Karaipara, Ratanpur, Chhattisgarh 495442\" everywhere the site renders business contact details (header call button, hero call CTA, contact section, and footer).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-google-maps-link-value-to-the-centralized-site-configuration-so-it-can-be-updated-in-one-place-using-exactly-this-url-https-maps-app-goo-gl-zvkyjscnvnhnhnbz6",
+      "title": "Add a Google Maps link value to the centralized site configuration so it can be updated in one place, using exactly this URL: https://maps.app.goo.gl/ZvKyJScnVnhNHNBz6.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-contact-section-to-show-an-embedded-full-map-view-responsive-map-embed-instead-of-only-showing-the-address-as-plain-text-and-include-a-clear-link-that-opens-the-provided-google-maps-url-in-a-new-tab",
+      "title": "Update the Contact section to show an embedded, full map view (responsive map embed) instead of only showing the address as plain text, and include a clear link that opens the provided Google Maps URL in a new tab.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-poultry-farm-business-website-ui-with-a-new-demo-cosmetics-e-commerce-website-for-the-shop-shown-in-the-uploaded-images-paramount-fashion-gift-corner-keeping-all-user-facing-text-in-english",
+      "title": "Replace the current poultry-farm business website UI with a new demo cosmetics e-commerce website for the shop shown in the uploaded images (Paramount Fashion & Gift Corner), keeping all user-facing text in English.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-e-commerce-information-architecture-and-navigation-for-the-cosmetics-demo-site-with-at-minimum-home-shop-catalog-categories-cart-and-checkout-include-a-contact-about-section-or-page",
+      "title": "Implement an e-commerce information architecture and navigation for the cosmetics demo site with, at minimum: Home, Shop (catalog), Categories, Cart, and Checkout; include a Contact/About section or page.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-demo-product-catalog-representing-all-types-of-cosmetic-products-with-multiple-categories-and-at-least-30-sample-products-each-with-name-category-price-short-description-and-at-least-one-image-use-uploaded-images-as-placeholders-where-needed",
+      "title": "Create a demo product catalog representing “all types of cosmetic products” with multiple categories and at least ~30 sample products, each with name, category, price, short description, and at least one image (use uploaded images as placeholders where needed).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shopping-cart-with-add-remove-actions-quantity-updates-subtotal-calculation-and-persistence-across-page-refreshes-e-g-local-storage",
+      "title": "Implement a shopping cart with add/remove actions, quantity updates, subtotal calculation, and persistence across page refreshes (e.g., local storage).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-checkout-flow-that-collects-customer-details-name-phone-address-and-creates-an-order-show-a-clear-order-confirmation-screen-after-successful-submission",
+      "title": "Implement a checkout flow that collects customer details (name, phone, address) and creates an order; show a clear order confirmation screen after successful submission.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-payment-capability-to-the-checkout-flow-in-a-demo-friendly-way-implement-an-online-payment-option-that-can-be-wired-to-stripe-checkout-test-mode-via-configuration-and-also-include-a-clearly-labeled-demo-payment-fallback-when-stripe-is-not-configured",
+      "title": "Add payment capability to the checkout flow in a demo-friendly way: implement an \"Online Payment\" option that can be wired to Stripe Checkout (test mode) via configuration, and also include a clearly labeled \"Demo Payment\" fallback when Stripe is not configured.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-distinctive-visual-theme-appropriate-for-a-cosmetics-gift-shop-colors-typography-spacing-buttons-cards-and-keep-it-consistent-across-all-pages-ensure-a-polished-mobile-first-layout",
+      "title": "Apply a cohesive, distinctive visual theme appropriate for a cosmetics/gift shop (colors, typography, spacing, buttons, cards) and keep it consistent across all pages; ensure a polished mobile-first layout.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-centralized-site-configuration-module-for-the-cosmetics-shop-shop-name-short-tagline-address-location-text-phone-number-opening-hours-and-optional-maps-link-so-these-details-can-be-updated-in-one-place-and-render-consistently-across-the-site",
+      "title": "Add a centralized site configuration module for the cosmetics shop (shop name, short tagline, address/location text, phone number, opening hours, and optional maps link) so these details can be updated in one place and render consistently across the site.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Provide a way to update/replace pincode 123456 with 495442 (pincode update request).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement backend support to replace an existing pincode value with a new pincode value, specifically enabling replacement of pincode \"123456\" with \"495442\" and persisting the updated value in canister state.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create a new full business website for the poultry farm (A2Z) shown in the screenshot.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Include core business-site sections/features: services, photos/gallery, contact information/contact form, pricing (and other typical pages as needed).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Extend the Motoko backend actor to store contact inquiries in stable canister state and expose methods to create and list inquiries.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Update the backend farm contact info returned by `getFarmContact()` so that `phone` is \"+919039168670\" and `address` is \"Karaipara, Ratanpur, Chhattisgarh 495442\" (keep `openHours` unchanged).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Update the site Contact/Address section to show an embedded full Google Map view (map embed) instead of only displaying the address text, using the provided Google Maps link.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Create a new demo cosmetics e-commerce website for the shop shown in the uploaded images (new website).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement core e-commerce features: product browsing/catalog with categories, product detail pages, cart, and checkout flow.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add payment capability to the cosmetics e-commerce demo site so customers can make payments during checkout (payment provider TBD).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Extend the Motoko backend (single main actor) to support the cosmetics shop domain: store and serve products and store orders in stable canister state, with query/update methods needed by the frontend (list products, get product, create order, get order).",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Handle upgrade compatibility: if existing stable state from the previous poultry-farm app is present, add conditional migration logic so the canister upgrades safely without trapping, and initializes the new cosmetics e-commerce state.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Cosmetics e-commerce demo website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
